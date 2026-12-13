@@ -63,6 +63,30 @@ class FileSelector extends PureComponent {
       });
   }
 
+  /**
+   * Promise-based wrapper around Show() for async/await usage.
+   * Resolves with the selected file path, or null if cancelled.
+   */
+  static ShowAsync(props = {}) {
+    return new Promise(resolve => {
+      FileSelector.Show({
+        ...props,
+        onDone: path => resolve(path),
+        onCancel: () => resolve(null),
+      });
+    });
+  }
+
+  /**
+   * Retrieves native file metadata (size, MIME type, permissions, SHA-256) on Android.
+   */
+  static async getFileDetails(filePath) {
+    if (Platform.OS === 'android' && RNFileSelector.getFileDetails) {
+      return RNFileSelector.getFileDetails(filePath);
+    }
+    return null;
+  }
+
   componentDidMount() {
     this._show();
   }
