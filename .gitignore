@@ -43,5 +43,6 @@ local.properties
 buck-out/
 \.buckd/
 *.keystore
+*.hprof
       
 .history/*
